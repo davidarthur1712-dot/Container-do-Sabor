@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff6e5">
+  <meta name="description" content="Container do Sabor - hambúrgueres artesanais preparados com qualidade e muito sabor.">
+  <title>Container do Sabor | Hambúrguer Artesanal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #c8102e;
+      --dark-red: #970d22;
+      --yellow: #ffbd35;
+      --cream: #fff6e5;
+      --brown: #2b1a12;
+      --white: #fff;
+      --muted: #806d60;
+      --shadow: 0 15px 40px rgba(43,26,18,.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-label {
+      color: var(--red);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .78rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: 'Lilita One', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 570px;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+      box-shadow: 0 8px 20px rgba(200,16,46,.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--dark-red);
+      transform: translateY(-4px);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--brown);
+    }
+
+    .btn-yellow:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(255,189,53,.3);
+    }
+
+    /* CABEÇALHO */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255,246,229,.95);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(43,26,18,.07);
+    }
+
+    nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Lilita One', cursive;
+      font-size: 1.65rem;
+      color: var(--red);
+    }
+
+    .logo span {
+      color: var(--brown);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      background: transparent;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background: var(--brown);
+      border-radius: 5px;
+      transition: .3s;
+    }
+
+    .menu-toggle.active span:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    /* DESTAQUE PRINCIPAL */
+
+    .hero {
+      min-height: 720px;
+      padding: 145px 0 85px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      border-radius: 50%;
+      background: var(--yellow);
+      opacity: .2;
+      right: -130px;
+      top: 100px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 45px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #ffe5a9;
+      color: var(--dark-red);
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Lilita One', cursive;
+      font-size: clamp(3.3rem, 7vw, 5.7rem);
+      line-height: .98;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-circle {
+      width: min(440px, 90vw);
+      aspect-ratio: 1;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 25px 60px rgba(200,16,46,.15);
+      overflow: hidden;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 12px solid rgba(255,255,255,.35);
+    }
+
+    .hero-decoration {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid var(--cream);
+      box-shadow: var(--shadow);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-decoration.one {
+      top: 5%;
+      right: 0;
+    }
+
+    .hero-decoration.two {
+      bottom: 5%;
+      left: 0;
+      animation-delay: .8s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* FAIXA ANIMADA */
+
+    .marquee {
+      background: var(--red);
+      color: white;
+      padding: 17px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Lilita One', cursive;
+      font-size: 1.25rem;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee span {
+      margin: 0 30px;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* DIFERENCIAIS */
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .benefit {
+      background: white;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: .3s;
+    }
+
+    .benefit:hover {
+      transform: translateY(-8px);
+    }
+
+    .benefit-icon {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #fff0ca;
+      margin-bottom: 17px;
+    }
+
+    .benefit-icon svg {
+      width: 29px;
+      height: 29px;
+      stroke: var(--red);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefit h3 {
+      margin-bottom: 9px;
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    /* CARDÁPIO */
+
+    .menu-section {
+      background: #fff0d6;
+    }
+
+    .menu-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .menu-heading .section-description {
+      margin: auto;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border: 1px solid #e9d8bd;
+      border-radius: 50px;
+      background: white;
+      color: var(--brown);
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: .35s;
+    }
+
+    .product:hover {
+      transform: translateY(-9px);
+    }
+
+    .product-image {
+      height: 230px;
+      position: relative;
+      overflow: hidden;
+      background: #f6e5c7;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .product:hover .product-image img {
+      transform: scale(1.08);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--red);
+      color: white;
+      font-size: .7rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 50px;
+      z-index: 2;
+    }
+
+    .product-content {
+      padding: 22px;
+    }
+
+    .product-content h3 {
+      font-family: 'Lilita One', cursive;
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .product-content p {
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.7;
+      min-height: 48px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .price {
+      color: var(--red);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .buy-btn {
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 15px;
+      font-size: .8rem;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .buy-btn:hover {
+      background: var(--dark-red);
+      transform: scale(1.05);
+    }
+
+    .product.hidden {
+      display: none;
+    }
+
+    /* SOBRE */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-art {
+      min-height: 430px;
+      border-radius: 30px;
+      background: var(--yellow);
+      overflow: hidden;
+    }
+
+    .about-art img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin: 18px 0 25px;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      margin-bottom: 25px;
+    }
+
+    .about-list li {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      display: inline-grid;
+      place-items: center;
+      font-size: .75rem;
+      flex-shrink: 0;
+    }
+
+    /* AVALIAÇÕES */
+
+    .reviews {
+      background: var(--brown);
+      color: white;
+    }
+
+    .reviews .section-label {
+      color: var(--yellow);
+    }
+
+    .reviews .section-description {
+      color: #d8c9be;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .review-card {
+      background: #3b281f;
+      border: 1px solid rgba(255,255,255,.08);
+      padding: 27px;
+      border-radius: 20px;
+    }
+
+    .stars {
+      color: var(--yellow);
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    .review-card p {
+      color: #e2d6ce;
+      line-height: 1.8;
+      font-size: .9rem;
+      margin-bottom: 20px;
+    }
+
+    .review-card strong {
+      color: white;
+    }
+
+    /* CONTATO */
+
+    .contact-box {
+      background: var(--red);
+      border-radius: 30px;
+      padding: 55px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 25px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      right: 25%;
+      top: -90px;
+    }
+
+    .contact-box h2 {
+      font-family: 'Lilita One', cursive;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #ffe2e5;
+      line-height: 1.7;
+    }
+
+    .contact-box .btn {
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    /* LOCALIZAÇÃO */
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .location-info p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin: 15px 0;
+    }
+
+    .location-map {
+      min-height: 300px;
+      background: #f5e5c9;
+      border-radius: 25px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .location-map svg {
+      width: 55px;
+      height: 55px;
+      stroke: var(--red);
+      margin-bottom: 15px;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      background: #1c110c;
+      color: white;
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    footer .logo {
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    footer p {
+      color: #c5b5aa;
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 18px 0;
+    }
+
+    .social-links a {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* BOTÃO WHATSAPP */
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 25px;
+      z-index: 9999;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #25D366;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 5px 20px rgba(0,0,0,.22);
+      transition: transform .3s ease, box-shadow .3s ease;
+      animation: whatsappPulse 2s infinite;
+    }
+
+    .whatsapp-float svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+      fill: currentColor;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 25px rgba(37,211,102,.4);
+    }
+
+    @keyframes whatsappPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,.5);
+      }
+      70% {
+        box-shadow: 0 0 0 13px rgba(37,211,102,0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,0);
+      }
+    }
+
+    /* ANIMAÇÕES DE ENTRADA */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .7s, transform .7s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid,
+      .about-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        text-align: center;
+        padding-top: 130px;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-image {
+        margin-top: 25px;
+      }
+
+      .benefits,
+      .products,
+      .review-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-box {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        padding: 25px;
+        flex-direction: column;
+        gap: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-bottom: 65px;
+      }
+
+      .benefits,
+      .products,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .product-image {
+        height: 220px;
+      }
+
+      .about-art,
+      .about-art img {
+        height: 300px;
+        min-height: 300px;
+      }
+
+      .contact-box {
+        padding: 35px 22px;
+      }
+
+      .hero-decoration {
+        width: 65px;
+        height: 65px;
+      }
+
+      .whatsapp-float {
+        width: 58px;
+        height: 58px;
+        right: 16px;
+        bottom: 18px;
+      }
+
+      .whatsapp-float svg {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="#inicio" class="logo">CONTAINER <span>DO SABOR.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <a href="https://wa.me/5511982316381" class="btn btn-primary nav-cta" target="_blank" rel="noopener noreferrer">
+        Peça agora
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+
+        <div class="hero-text reveal">
+          <span class="hero-tag">HAMBÚRGUERES ARTESANAIS</span>
+
+          <h1>SEU MOMENTO <span>MAIS GOSTOSO!</span></h1>
+
+          <p>
+            Hambúrgueres preparados com ingredientes selecionados,
+            muito sabor e aquele toque especial que transforma
+            qualquer fome em felicidade.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#cardapio" class="btn btn-primary">Ver cardápio</a>
+            <a href="https://wa.me/5511982316381" class="btn btn-yellow" target="_blank" rel="noopener noreferrer">
+              Fazer pedido
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image reveal">
+          <div class="hero-circle">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+              alt="Hambúrguer artesanal com queijo e ingredientes frescos">
+          </div>
+
+          <img class="hero-decoration one"
+            src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80"
+            alt="Batatas fritas">
+
+          <img class="hero-decoration two"
+            src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=300&q=80"
+            alt="Hambúrguer artesanal">
+        </div>
+
+      </div>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>SABOR INCRÍVEL</span>
+        <span>FEITO NA HORA</span>
+        <span>QUALIDADE EM CADA DETALHE</span>
+        <span>FEITO COM CARINHO</span>
+        <span>SABOR INCRÍVEL</span>
+        <span>FEITO NA HORA</span>
+        <span>QUALIDADE EM CADA DETALHE</span>
+        <span>FEITO COM CARINHO</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container benefits">
+
+        <article class="benefit reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z"/>
+              <path d="M9 10c1-2 3-2 5-1"/>
+            </svg>
+          </div>
+          <h3>Ingredientes selecionados</h3>
+          <p>Escolhemos ingredientes de qualidade para entregar uma experiência deliciosa.</p>
+        </article>
+
+        <article class="benefit reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2c-2 4-6 7-6 12a6 6 0 0 0 12 0c0-5-4-8-6-12z"/>
+              <path d="M9 15c0 2 1 3 3 3"/>
+            </svg>
+          </div>
+          <h3>Preparado na hora</h3>
+          <p>Seu pedido é preparado com cuidado para chegar cheio de sabor.</p>
+        </article>
+
+        <article class="benefit reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+            </svg>
+          </div>
+          <h3>Feito com carinho</h3>
+          <p>Cada detalhe é pensado para deixar seu momento ainda mais especial.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section menu-section" id="cardapio">
+      <div class="container">
+
+        <div class="menu-heading reveal">
+          <span class="section-label">Nosso cardápio</span>
+          <h2 class="section-title">ESCOLHA SUA FELICIDADE!</h2>
+          <p class="section-description">
+            Preparações deliciosas para matar sua fome.
+            Escolha seu favorito e peça pelo WhatsApp.
+          </p>
+        </div>
+
+        <div class="filters reveal">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="hamburguer">Hambúrgueres</button>
+          <button class="filter-btn" data-filter="frango">Frango</button>
+          <button class="filter-btn" data-filter="porcoes">Porções</button>
+          <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+        </div>
+
+        <div class="products">
+
+          <article class="product reveal" data-category="hamburguer">
+            <div class="product-image">
+              <span class="product-tag">Mais pedido</span>
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85" alt="Container Burger" loading="lazy">
+            </div>
+            <div class="product-content">
+              <h3>Container Burger</h3>
+              <p>Pão especial, hambúrguer artesanal, queijo, alface, tomate e molho da casa.</p>
+              <div class="product-bottom">
+                <span class="price">R$ 24,90</span>
+                <button class="buy-btn" data-product="Container Burger">Pedir agora</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product reveal" data-category="hamburguer">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=85" alt="Duplo Sabor" loading="lazy">
+            </div>
+            <div class="product-content">
+              <h3>Duplo Sabor</h3>
+              <p>Dois hambúrgueres artesanais, queijo derretido e molho especial.</p>
+              <div class="product-bottom">
+                <span class="price">R$ 32,90</span>
+                <button class="buy-btn" data-product="Duplo Sabor">Pedir agora</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product reveal" data-category="frango">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=85" alt="Chicken Crocante" loading="lazy">
+            </div>
+            <div class="product-content">
+              <h3>Chicken Crocante</h3>
+              <p>Frango crocante, queijo, alface fresca e molho especial da casa.</p>
+              <div class="product-bottom">
+                <span class="price">R$ 23,90</span>
+                <button class="buy-btn" data-product="Chicken Crocante">Pedir agora</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product reveal" data-category="hamburguer">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=85" alt="Cheddar Bacon" loading="lazy">
+            </div>
+            <div class="product-content">
+              <h3>Cheddar Bacon</h3>
+              <p>Hambúrguer artesanal, cheddar cremoso e bacon crocante.</p>
+              <div class="product-bottom">
+                <span class="price">R$ 29,90</span>
+                <button class="buy-btn" data-product="Cheddar Bacon">Pedir agora</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product reveal" data-category="porcoes">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85" alt="Batata Especial" loading="lazy">
+            </div>
+            <div class="product-content">
+              <h3>Batata Especial</h3>
+              <p>Porção de batatas crocantes com acompanhamento especial.</p>
+              <div class="product-bottom">
+                <span class="price">R$ 18,90</span>
+                <button class="buy-btn" data-product="Batata Especial">Pedir agora</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product reveal" data-category="bebidas">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="Bebida gelada" loading="lazy">
+            </div>
+            <div class="product-content">
+              <h3>Refrigerante</h3>
+              <p>Bebida gelada para acompanhar seu hambúrguer favorito.</p>
+              <div class="product-bottom">
+                <span class="price">R$ 7,00</span>
+                <button class="buy-btn" data-product="Refrigerante">Pedir agora</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container about-grid">
+
+        <div class="about-art reveal">
+          <img
+            src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85"
+            alt="Hambúrguer artesanal preparado com ingredientes frescos"
+            loading="lazy">
+        </div>
+
+        <div class="about-text reveal">
+          <span class="section-label">Nossa história</span>
+          <h2 class="section-title">MAIS QUE UM LANCHE, UMA EXPERIÊNCIA!</h2>
+
+          <p>
+            No Container do Sabor, acreditamos que um bom hambúrguer
+            pode transformar qualquer momento. Por isso, buscamos
+            oferecer sabor, qualidade e carinho em cada pedido.
+          </p>
+
+          <ul class="about-list">
+            <li><span class="check">✓</span> Ingredientes selecionados</li>
+            <li><span class="check">✓</span> Preparação cuidadosa</li>
+            <li><span class="check">✓</span> Atendimento com carinho</li>
+            <li><span class="check">✓</span> Sabor que dá vontade de repetir</li>
+          </ul>
+
+          <a href="https://wa.me/5511982316381" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Conheça nosso sabor
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section reviews" id="avaliacoes">
+      <div class="container">
+
+        <div class="reveal">
+          <span class="section-label">Quem experimentou recomenda</span>
+          <h2 class="section-title">O QUE DIZEM SOBRE NÓS?</h2>
+          <p class="section-description">
+            O carinho dos nossos clientes é o ingrediente mais especial.
+          </p>
+        </div>
+
+        <div class="review-grid">
+
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>"Hambúrguer muito gostoso, bem preparado e com ingredientes deliciosos. Recomendo!"</p>
+            <strong>Cliente satisfeito</strong>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>"Adorei o atendimento e o sabor. Com certeza vou pedir novamente!"</p>
+            <strong>Cliente satisfeito</strong>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>"Uma experiência maravilhosa. Tudo muito caprichado e saboroso!"</p>
+            <strong>Cliente satisfeito</strong>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact-box reveal">
+
+          <div>
+            <h2>BATEU AQUELA FOME?</h2>
+            <p>Não passe vontade! Faça seu pedido e aproveite o sabor do Container.</p>
+          </div>
+
+          <a href="https://wa.me/5511982316381" class="btn btn-yellow" target="_blank" rel="noopener noreferrer">
+            Pedir pelo WhatsApp
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container location-grid">
+
+        <div class="location-info reveal">
+          <span class="section-label">Estamos esperando você</span>
+          <h2 class="section-title">VENHA CONHECER!</h2>
+
+          <p>
+            Faça seu pedido pelo WhatsApp ou venha conhecer
+            nosso espaço. Será um prazer receber você!
+          </p>
+
+          <p><strong>Endereço:</strong> Adicione aqui seu endereço.</p>
+          <p><strong>Horário:</strong> Adicione aqui seus horários.</p>
+
+          <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Ver localização
+          </a>
+        </div>
+
+        <div class="location-map reveal">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            <h3>Container do Sabor</h3>
+            <p>Adicione aqui o endereço do estabelecimento.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <a href="#inicio" class="logo">CONTAINER <span>DO SABOR.</span></a>
+
+      <p>O sabor que transforma seu momento.</p>
+
+      <div class="social-links">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/5511982316381" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <p>© <span id="year"></span> Container do Sabor. Todos os direitos reservados.</p>
+
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511982316381?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido."
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Falar com o Container do Sabor pelo WhatsApp">
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3C8.9 3 3.1 8.7 3.1 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5h.1c7.1 0 12.9-5.8 12.9-12.9C29 8.7 23.2 3 16 3zm0 23.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.2 9.9 10 5.1 16 5.1s10.8 4.8 10.8 10.7S22 26.5 16 26.5zm5.9-8.1c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6s-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4z"/>
+    </svg>
+  </a>
+
+  <script>
+    // CONFIGURAÇÃO DO WHATSAPP
+    const whatsappNumber = "5511982316381";
+
+    // ATUALIZA O ANO AUTOMATICAMENTE
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // MENU MOBILE
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const opened = navLinks.classList.toggle("open");
+      menuToggle.classList.toggle("active", opened);
+      menuToggle.setAttribute("aria-expanded", opened);
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // FILTRO DO CARDÁPIO
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const products = document.querySelectorAll(".product");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        products.forEach(product => {
+          const matches =
+            filter === "todos" ||
+            product.dataset.category === filter;
+
+          product.classList.toggle("hidden", !matches);
+        });
+      });
+    });
+
+    // PEDIDOS INDIVIDUAIS PELO WHATSAPP
+    document.querySelectorAll(".buy-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const productName = button.dataset.product;
+        const message = `Olá! Gostaria de pedir: ${productName}.`;
+
+        const url =
+          `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    });
+
+    // ANIMAÇÕES AO ROLAR A PÁGINA
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // EFEITO DE MOVIMENTO NOS PRODUTOS
+    document.querySelectorAll(".product").forEach(card => {
+      card.addEventListener("mousemove", event => {
+        if (window.innerWidth < 850) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateX = ((y - rect.height / 2) / rect.height) * -5;
+        const rotateY = ((x - rect.width / 2) / rect.width) * 5;
+
+        card.style.transform =
+          `translateY(-7px) perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // TRATAMENTO DE IMAGENS QUE NÃO CARREGAREM
+    document.querySelectorAll("img").forEach(img => {
+      img.addEventListener("error", function () {
+        this.style.opacity = "0";
+        this.alt = "Imagem indisponível";
+        this.parentElement.classList.add("image-unavailable");
+      }, { once: true });
+    });
+  </script>
+
+</body>
+</html>
